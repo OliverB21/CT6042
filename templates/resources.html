@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}UniConnect - Resources{% endblock %}
+{% block content %}
+<div class="container">
+
+    <div class="page-title">Shared Resources</div>
+    <p class="text-muted text-sm mb-2">Share lecture notes, revision materials, and documents with the community.</p>
+
+    <div class="card">
+        <div class="card-header">Upload a File</div>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="file">File <span class="text-muted" style="font-weight:normal;font-size:.85em;">(max 16 MB – pdf, doc, docx, txt, png, jpg, pptx, xlsx, csv, zip)</span></label>
+                <input type="file" id="file" name="file" class="form-control"
+                       accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.pptx,.xlsx,.csv,.zip">
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <input type="text" id="description" name="description" class="form-control"
+                       placeholder="e.g. CHEM 201 midterm review notes">
+            </div>
+            <button type="submit" class="btn btn-primary">Upload</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Recent Files</div>
+
+        {% if files %}
+            {% for f in files %}
+            <div class="file-item">
+                <div class="file-info">
+                    <div class="file-name">{{ f.original_name }}</div>
+                    <div class="file-meta">
+                        Uploaded by {{ f.display_name }}{% if f.description %} · {{ f.description }}{% endif %} · {{ f.uploaded_at }}
+                    </div>
+                </div>
+                <a href="/download?file={{ f.filename }}" class="btn btn-secondary btn-sm">Download</a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted text-center" style="padding:1rem 0;">No files uploaded yet.</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

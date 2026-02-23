@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}UniConnect - Search{% endblock %}
+{% block content %}
+<div class="container">
+
+    <div class="page-title">Search</div>
+
+    <div class="card">
+        <form method="GET" class="search-box">
+            <input type="text" name="q" class="form-control" placeholder="Search for people, majors…"
+                   value="{{ query }}">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+    </div>
+
+    {% if overflow %}
+    <div class="card" style="font-size:0.85rem;">
+        <div class="card-header">Search Debug Info</div>
+        <table style="width:100%;">
+            <tr><td style="color:var(--gray-500);">Input size</td><td>{{ overflow.input_len }} bytes</td></tr>
+            <tr><td style="color:var(--gray-500);">Buffer size</td><td>{{ overflow.buf_size }} bytes</td></tr>
+            <tr><td style="color:var(--gray-500);">Bytes copied</td><td>{{ overflow.copy_len }} bytes</td></tr>
+            <tr>
+                <td style="color:var(--gray-500);">Status</td>
+                <td>
+                    {% if overflow.truncated %}
+                        <span style="color:var(--yellow-500); font-weight:600;">TRUNCATED — input was {{ overflow.input_len }} bytes, truncated to {{ overflow.buf_size }} bytes ({{ overflow.bytes_truncated }} bytes discarded)</span>
+                    {% else %}
+                        <span style="color:var(--green-500);">OK — input fits within buffer</span>
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <td style="color:var(--gray-500);">Canary integrity</td>
+                <td>
+                    {% if overflow.corrupted %}
+                        <span style="color:var(--red-500); font-weight:600;">CORRUPTED — adjacent memory was overwritten</span>
+                    {% else %}
+                        <span style="color:var(--green-500);">INTACT — canary is unchanged</span>
+                    {% endif %}
+                </td>
+            </tr>
+            <tr><td style="color:var(--gray-500);">Canary (before write)</td><td style="font-family:monospace;">{{ overflow.canary_before_ascii }}</td></tr>
+            <tr><td style="color:var(--gray-500);">Canary (after write)</td>
+                <td style="font-family:monospace; {% if overflow.corrupted %}color:var(--red-500);{% endif %}">
+                    {{ overflow.canary_after_ascii }}
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% endif %}
+
+    {% if query %}
+    <p class="text-muted text-sm mb-2">{{ results|length }} result{{ 's' if results|length != 1 }} for "{{ query }}"</p>
+
+    <div class="member-grid">
+        {% for user in results %}
+        <a href="/profile/{{ user.username }}" class="member-card">
+            <div class="avatar">{{ user.display_name[0] }}</div>
+            <div class="name">{{ user.display_name }}</div>
+            <div class="detail">@{{ user.username }}</div>
+            <div class="detail">{{ user.major }}</div>
+        </a>
+        {% endfor %}
+    </div>
+
+    {% if not results %}
+    <div class="card text-center">
+        <p class="text-muted">No results found.</p>
+    </div>
+    {% endif %}
+
+    {% endif %}
+
+</div>
+{% endblock %}

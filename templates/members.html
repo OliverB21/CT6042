@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}UniConnect - Members{% endblock %}
+{% block content %}
+<div class="container-wide">
+
+    <div class="page-title">Members</div>
+
+    {% if current_user %}
+    <div class="member-grid">
+        {% for user in users %}
+        <a href="/profile/{{ user.username }}" class="member-card">
+            <div class="avatar">{{ user.display_name[0] }}</div>
+            <div class="name">{{ user.display_name }}</div>
+            <div class="detail">@{{ user.username }}</div>
+            <div class="detail">{{ user.major }} · {{ user.year }}</div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card text-center" style="padding:2rem;">
+        <p class="text-muted">Please <a href="/login">log in</a> to view the members directory.</p>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

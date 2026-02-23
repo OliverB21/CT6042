@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}UniConnect - Sign Up{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>Create an account</h1>
+        <p class="subtitle">Join the UniConnect campus community</p>
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="username">Username *</label>
+                <input type="text" id="username" name="username" class="form-control" placeholder="Choose a username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password *</label>
+                <div style="position:relative;">
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Choose a password" required style="padding-right:3rem;" oninput="checkPassword(this.value)">
+                    <button type="button" onclick="let p=document.getElementById('password');if(p.type==='password'){p.type='text';this.textContent='Hide'}else{p.type='password';this.textContent='Show'}" style="position:absolute;right:0.5rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--primary);font-size:0.8rem;font-weight:600;cursor:pointer;padding:0.2rem 0.4rem;">Show</button>
+                </div>
+                <div id="pw-requirements" style="margin-top:0.5rem; font-size:0.8rem; line-height:1.8;">
+                    <div id="pw-length" class="pw-req">&#x2717; At least 12 characters</div>
+                    <div id="pw-upper" class="pw-req">&#x2717; An uppercase letter</div>
+                    <div id="pw-lower" class="pw-req">&#x2717; A lowercase letter</div>
+                    <div id="pw-number" class="pw-req">&#x2717; A number</div>
+                    <div id="pw-symbol" class="pw-req">&#x2717; A symbol</div>
+                </div>
+            </div>
+
+            <style>
+                .pw-req { color: var(--red-500); transition: color 0.15s; }
+                .pw-req.pass { color: var(--green-500); }
+            </style>
+            <script>
+                function checkPassword(pw) {
+                    const rules = [
+                        { id: 'pw-length', test: pw.length >= 12 },
+                        { id: 'pw-upper', test: /[A-Z]/.test(pw) },
+                        { id: 'pw-lower', test: /[a-z]/.test(pw) },
+                        { id: 'pw-number', test: /[0-9]/.test(pw) },
+                        { id: 'pw-symbol', test: /[^A-Za-z0-9]/.test(pw) },
+                    ];
+                    rules.forEach(function(r) {
+                        const el = document.getElementById(r.id);
+                        if (r.test) {
+                            el.classList.add('pass');
+                            el.innerHTML = '&#x2713; ' + el.textContent.substring(2);
+                        } else {
+                            el.classList.remove('pass');
+                            el.innerHTML = '&#x2717; ' + el.textContent.substring(2);
+                        }
+                    });
+                }
+            </script>
+            <div class="form-group">
+                <label for="display_name">Display Name *</label>
+                <input type="text" id="display_name" name="display_name" class="form-control" placeholder="Your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="major">Course</label>
+                <input type="text" id="major" name="major" class="form-control" placeholder="e.g. Computer Science BSc">
+            </div>
+            <div class="form-group">
+                <label for="year">Year</label>
+                <select id="year" name="year" class="form-control">
+                    <option value="">Select year</option>
+                    <option>First Year</option>
+                    <option>Second Year</option>
+                    <option>Third Year</option>
+                    <option>Final Year</option>
+                    <option>Postgraduate</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? <a href="/login">Log in</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
